@@ -1,1 +1,237 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل خورشید هشتم ۲</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f2f5fb;color:#243653}
+:root{--blue:#173d82;--blue2:#2459a6;--gold:#d8bd78}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+.login{min-height:100vh;background:linear-gradient(145deg,#102c68,#2459a6,#527dc0);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:white;border-radius:24px;padding:30px 24px;width:100%;max-width:390px;text-align:center;box-shadow:0 20px 60px #071c4844}
+.logo{width:70px;height:70px;border:2px solid var(--gold);border-radius:22px;margin:auto auto 15px;display:grid;place-items:center;color:var(--blue);font-size:30px}
+.login h2{color:var(--blue);font-size:21px}
+.login p{color:#71809a;font-size:13px;line-height:2}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d9e1ef;border-radius:10px;background:white;font-size:14px;margin:6px 0 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#4775bb}
+.primary{background:var(--blue);color:white;border:0;padding:12px 18px;border-radius:10px;font-size:14px}
+.primary:hover{background:var(--blue2)}
+#app{display:none;min-height:100vh}
+header{background:linear-gradient(110deg,#102c68,#2459a6);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0 0 9px}
+header p{margin:0;font-size:12px;color:#e0eaff}
+.logout{background:#ffffff20;border:1px solid #ffffff66;color:white;padding:9px 14px;border-radius:9px}
+.layout{display:grid;grid-template-columns:230px 1fr;max-width:1400px;margin:auto;min-height:calc(100vh - 90px)}
+aside{background:white;padding:20px 14px;border-left:1px solid #e6ebf3}
+.menu-title{font-size:11px;color:#8997ac;padding:8px 12px}
+.nav{display:block;width:100%;border:0;background:transparent;color:#445672;text-align:right;padding:14px 13px;border-radius:10px;margin:5px 0;font-size:14px}
+.nav.active,.nav:hover{background:#eaf0fb;color:var(--blue);font-weight:bold}
+main{padding:25px;min-width:0}
+.welcome{background:linear-gradient(110deg,#e5edfc,#fff);border:1px solid #dce6f7;border-radius:17px;padding:22px;margin-bottom:20px}
+.welcome h2{margin:0 0 8px;color:var(--blue);font-size:19px}
+.welcome p{margin:0;color:#64748b;font-size:13px;line-height:2}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
+.card{background:white;border:1px solid #e7ebf2;border-radius:15px;padding:18px}
+.card .symbol{font-size:23px;margin-bottom:12px}
+.card strong{display:block;font-size:25px;color:var(--blue)}
+.card span{font-size:12px;color:#71809a}
+.panel{background:white;border:1px solid #e7ebf2;border-radius:15px;padding:20px;margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.panel h3{font-size:16px;color:var(--blue);margin:0}
+.add{background:#eaf0fb;color:var(--blue);border:0;border-radius:9px;padding:10px 14px;font-size:13px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+th,td{padding:13px 11px;text-align:right;border-bottom:1px solid #edf0f5}
+th{background:#f5f7fb;color:#536782;font-weight:bold}
+td{color:#42536c}
+.actions button{border:0;border-radius:7px;padding:7px 9px;margin:2px;font-size:11px}
+.edit{background:#e8f1ff;color:#2459a6}
+.del{background:#fff0f0;color:#bd4444}
+.empty{text-align:center;padding:30px;color:#8793a6;font-size:13px}
+.note{font-size:11px;color:#8995a8;line-height:2;margin-top:12px}
+.section{display:none}
+.section.active{display:block}
+footer{text-align:center;color:#98a3b4;font-size:11px;padding:20px}
+@media(max-width:800px){
+.layout{grid-template-columns:1fr}
+aside{border-left:0;border-bottom:1px solid #e6ebf3;padding:9px;display:flex;overflow-x:auto;gap:5px}
+.menu-title{display:none}
+.nav{white-space:nowrap;width:auto;margin:0;padding:11px;font-size:12px}
+main{padding:14px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+header{padding:18px}
+header h1{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+ <div class="login-card">
+  <div class="logo">✦</div>
+  <h2>دبستان دخترانه خورشید هشتم ۲</h2>
+  <p>معاون آموزشی: زهرا کولیوند<br>پنل اختصاصی معاون آموزشی</p>
+  <input id="username" placeholder="نام کاربری">
+  <input id="password" type="password" placeholder="رمز عبور">
+  <button class="primary" style="width:100%" onclick="enter()">ورود به پنل</button>
+  <p class="note">نسخه آزمایشی؛ ورود فعلاً نمایشی است.</p>
+ </div>
+</div>
+
+<div id="app">
+<header>
+ <div>
+  <h1>دبستان دخترانه خورشید هشتم ۲</h1>
+  <p>معاون آموزشی: زهرا کولیوند | پنل اختصاصی معاون آموزشی</p>
+ </div>
+ <button class="logout" onclick="logout()">خروج از پنل ↩</button>
+</header>
+
+<div class="layout">
+<aside>
+ <div class="menu-title">مدیریت آموزشی</div>
+ <button class="nav active" onclick="show('home',this)">⌂　داشبورد اصلی</button>
+ <button class="nav" onclick="show('teachers',this)">♙　مدیریت آموزگاران</button>
+ <button class="nav" onclick="show('visits',this)">▣　بازدید کلاس</button>
+ <button class="nav" onclick="show('reports',this)">▤　گزارش‌های آموزشی</button>
+ <button class="nav" onclick="show('evaluations',this)">★　ارزشیابی آموزگاران</button>
+</aside>
+
+<main>
+<section class="section active" id="home">
+ <div class="welcome">
+  <h2>خوش آمدید، معاون آموزشی</h2>
+  <p>به پنل مدیریت و نظارت آموزشی دبستان دخترانه خورشید هشتم ۲ خوش آمدید.<br>از منوی کناری بخش موردنظر خود را انتخاب کنید.</p>
+ </div>
+ <div class="cards">
+  <div class="card"><div class="symbol">♙</div><strong id="count-teachers">۰</strong><span>آموزگاران ثبت‌شده</span></div>
+  <div class="card"><div class="symbol">▣</div><strong id="count-visits">۰</strong><span>بازدیدهای کلاسی</span></div>
+  <div class="card"><div class="symbol">▤</div><strong id="count-reports">۰</strong><span>گزارش‌های آموزشی</span></div>
+  <div class="card"><div class="symbol">★</div><strong id="count-evaluations">۰</strong><span>ارزشیابی‌ها</span></div>
+ </div>
+ <div class="panel">
+  <h3>راهنمای استفاده</h3>
+  <p class="note">برای ثبت اطلاعات، وارد بخش موردنظر شوید و دکمه «افزودن مورد جدید» را انتخاب کنید. اطلاعات در همین مرورگر ذخیره می‌شوند.</p>
+ </div>
+</section>
+
+<section class="section" id="teachers">
+ <div class="panel">
+  <div class="panel-head"><h3>مدیریت آموزگاران</h3><button class="add" onclick="add('teachers')">＋ افزودن آموزگار</button></div>
+  <div id="table-teachers"></div>
+ </div>
+</section>
+
+<section class="section" id="visits">
+ <div class="panel">
+  <div class="panel-head"><h3>ثبت و پیگیری بازدید کلاس</h3><button class="add" onclick="add('visits')">＋ ثبت بازدید جدید</button></div>
+  <div id="table-visits"></div>
+ </div>
+</section>
+
+<section class="section" id="reports">
+ <div class="panel">
+  <div class="panel-head"><h3>گزارش‌های آموزشی</h3><button class="add" onclick="add('reports')">＋ ثبت گزارش جدید</button></div>
+  <div id="table-reports"></div>
+ </div>
+</section>
+
+<section class="section" id="evaluations">
+ <div class="panel">
+  <div class="panel-head"><h3>ارزشیابی آموزگاران</h3><button class="add" onclick="add('evaluations')">＋ ثبت ارزشیابی</button></div>
+  <div id="table-evaluations"></div>
+ </div>
+</section>
+</main>
+</div>
+<footer>پنل اختصاصی معاون آموزشی | دبستان دخترانه خورشید هشتم ۲</footer>
+</div>
+
+<script>
+const fields={
+ teachers:[['name','نام و نام خانوادگی'],['grade','پایه یا کلاس'],['phone','شماره تماس']],
+ visits:[['name','نام آموزگار'],['date','تاریخ بازدید'],['grade','پایه و درس'],['result','نتیجه و توضیحات']],
+ reports:[['title','عنوان گزارش'],['date','تاریخ'],['details','شرح گزارش']],
+ evaluations:[['name','نام آموزگار'],['date','تاریخ ارزشیابی'],['grade','پایه یا درس'],['score','نتیجه ارزشیابی'],['details','توضیحات']]
+};
+const labels={teachers:'آموزگاران',visits:'بازدیدها',reports:'گزارش‌ها',evaluations:'ارزشیابی‌ها'};
+let data={};
+function load(){
+ Object.keys(fields).forEach(k=>{
+  try{data[k]=JSON.parse(localStorage.getItem('khorshid_'+k))||[]}
+  catch(e){data[k]=[]}
+ });
+ renderAll();
+}
+function save(k){localStorage.setItem('khorshid_'+k,JSON.stringify(data[k]));renderAll()}
+function enter(){
+ const u=document.getElementById('username').value.trim();
+ const p=document.getElementById('password').value;
+ if(!u||!p){alert('لطفاً نام کاربری و رمز عبور را وارد کنید.');return}
+ document.getElementById('login').style.display='none';
+ document.getElementById('app').style.display='block';
+}
+function logout(){
+ document.getElementById('app').style.display='none';
+ document.getElementById('login').style.display='flex';
+ document.getElementById('password').value='';
+}
+function show(id,btn){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ btn.classList.add('active');
+}
+function esc(v){
+ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function add(k,index=-1){
+ const old=index>=0?data[k][index]:{};
+ const item={};
+ for(const [key,label] of fields[k]){
+  const val=prompt(label+(old[key]?' (مقدار فعلی: '+old[key]+')':''),old[key]||'');
+  if(val===null)return;
+  item[key]=val.trim();
+ }
+ if(fields[k].some(([key])=>!item[key])){
+  alert('لطفاً همه قسمت‌ها را تکمیل کنید.');return;
+ }
+ if(index>=0)data[k][index]=item;else data[k].push(item);
+ save(k);
+}
+function remove(k,i){
+ if(confirm('آیا از حذف این مورد مطمئن هستید؟')){
+  data[k].splice(i,1);save(k);
+ }
+}
+function render(k){
+ const target=document.getElementById('table-'+k);
+ if(!data[k].length){
+  target.innerHTML='<div class="empty">هنوز موردی ثبت نشده است.</div>';return;
+ }
+ let html='<div class="table-wrap"><table><thead><tr>';
+ fields[k].forEach(f=>html+='<th>'+esc(f[1])+'</th>');
+ html+='<th>عملیات</th></tr></thead><tbody>';
+ data[k].forEach((item,i)=>{
+  html+='<tr>';
+  fields[k].forEach(f=>html+='<td>'+esc(item[f[0]])+'</td>');
+  html+='<td class="actions"><button class="edit" onclick="add(\''+k+'\','+i+')">ویرایش</button><button class="del" onclick="remove(\''+k+'\','+i+')">حذف</button></td></tr>';
+ });
+ target.innerHTML=html+'</tbody></table></div>';
+}
+function renderAll(){
+ Object.keys(fields).forEach(k=>render(k));
+ document.getElementById('count-teachers').textContent=data.teachers.length;
+ document.getElementById('count-visits').textContent=data.visits.length;
+ document.getElementById('count-reports').textContent=data.reports.length;
+ document.getElementById('count-evaluations').textContent=data.evaluations.length;
+}
+load();
+</script>
+</body>
+  </html>
+
